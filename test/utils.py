@@ -303,8 +303,7 @@ def _expected_wheels(
             "cp315-cp315",
         ]
         if EnableGroup.CPythonPrerelease in enable_groups:
-            # python_abi_tags += ["cp316-cp316"]
-            ...  # Add cp316 here when available
+            python_abi_tags += ["cp316-cp316"]
     elif python_abi_tags is None:
         python_abi_tags = [
             "cp39-cp39",
@@ -319,11 +318,10 @@ def _expected_wheels(
         ]
 
         if EnableGroup.CPythonPrerelease in enable_groups:
-            # python_abi_tags += [
-            #     "cp316-cp316",
-            #     "cp316-cp316t",
-            # ]
-            ...  # Add cp316 here when available
+            python_abi_tags += [
+                "cp316-cp316",
+                "cp316-cp316t",
+            ]
 
         if EnableGroup.PyPyEoL in enable_groups:
             python_abi_tags += [

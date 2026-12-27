@@ -100,8 +100,7 @@ def test_abi3t(tmp_path: Path) -> None:
     actual_wheels = utils.cibuildwheel_run(
         project_dir,
         add_env={
-            # TODO add cp316 / cp316t to ensure they're not built
-            "CIBW_BUILD": "cp315-* cp315t-*",
+            "CIBW_BUILD": "cp315-* cp315t-* cp316-* cp316t-*",
             "CIBW_ENABLE": "all",
         },
     )

@@ -126,7 +126,7 @@ def update_constraints(session: nox.Session) -> None:
 
     build_platforms = nox.project.load_toml(resources / "build-platforms.toml")
 
-    for minor_version in range(9, 16):
+    for minor_version in range(9, 17):
         python_version = f"3.{minor_version}"
         output_file = resources / f"constraints-python{python_version.replace('.', '')}.txt"
         session.run(
@@ -143,7 +143,7 @@ def update_constraints(session: nox.Session) -> None:
             _pin_graalpy_25_0_workarounds(output_file)
 
     shutil.copyfile(
-        resources / "constraints-python315.txt",
+        resources / "constraints-python316.txt",
         resources / "constraints.txt",
     )
 
