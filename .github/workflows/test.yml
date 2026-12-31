@@ -86,7 +86,7 @@ jobs:
         include:
         # Min Python
         - os: ubuntu-latest
-          python_version: '3.11'
+          python_version: '3.12'
         # Max Python
         - os: ubuntu-latest
           python_version: '3.15'

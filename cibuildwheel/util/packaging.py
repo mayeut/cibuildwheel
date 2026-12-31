@@ -7,13 +7,13 @@ __lazy_modules__ = {
     "cibuildwheel.util.helpers",
     "packaging.tags",
     "packaging.utils",
+    "pathlib",
     "shlex",
 }
 
 import shlex
 from dataclasses import dataclass, field
 from pathlib import Path, PurePath
-from typing import TypeVar
 
 from packaging.tags import (
     Tag,
@@ -148,9 +148,6 @@ def get_pip_version(env: Mapping[str, str]) -> str:
     return pip_version
 
 
-T = TypeVar("T", bound=PurePath)
-
-
 def _matches_platform(tag: Tag, platform: str) -> bool:
     """Check if a wheel tag matches the platform part of a build identifier."""
     if platform.startswith(("manylinux", "musllinux", "macosx", "android", "ios")):
@@ -162,7 +159,7 @@ def _matches_platform(tag: Tag, platform: str) -> bool:
     return tag.platform == platform
 
 
-def find_compatible_wheel(wheels: Sequence[T], identifier: str) -> T | None:
+def find_compatible_wheel[T: PurePath](wheels: Sequence[T], identifier: str) -> T | None:
     """
     Finds a wheel with an abi3 or a none ABI tag in `wheels` compatible with the Python interpreter
     specified by `identifier` that is previously built. If several wheels are compatible, the one
